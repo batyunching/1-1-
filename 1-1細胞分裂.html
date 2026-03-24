@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>國中生物複習互動講義 - 1-1 細胞的分裂</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f4f7f6; }
+        h1 { text-align: center; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #2980b9; margin-top: 30px; border-left: 4px solid #3498db; padding-left: 10px; }
+        .section { background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .summary-list { list-style-type: disc; margin-left: 20px; }
+        .summary-list li { margin-bottom: 8px; }
+        .question-card { border: 1px solid #e0e0e0; padding: 15px; margin-bottom: 15px; border-radius: 5px; background-color: #fafafa; }
+        .question-text { font-weight: bold; margin-bottom: 10px; }
+        .options { display: flex; flex-direction: column; gap: 8px; }
+        .option-label { display: flex; align-items: center; cursor: pointer; padding: 8px; border: 1px solid #ccc; border-radius: 4px; transition: background 0.2s; }
+        .option-label:hover { background: #e8f4f8; }
+        .option-label input { margin-right: 10px; }
+        .btn { display: inline-block; background: #3498db; color: #fff; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; margin-top: 10px; transition: background 0.3s; }
+        .btn:hover { background: #2980b9; }
+        .btn-retry { background: #e67e22; margin-left: 10px; }
+        .btn-retry:hover { background: #d35400; }
+        .feedback { margin-top: 10px; padding: 10px; border-radius: 4px; display: none; }
+        .feedback.correct { background: #d4edda; color: #155724; display: block; border-left: 4px solid #28a745; }
+        .feedback.incorrect { background: #f8d7da; color: #721c24; display: block; border-left: 4px solid #dc3545; }
+        .score-display { font-size: 18px; font-weight: bold; margin-top: 15px; color: #2c3e50; }
+    </style>
+</head>
+<body>
+
+    <h1 id="unit-title">載入單元名稱中...</h1>
+
+    <div class="section" id="summary-section">
+        <h2>📝 重點整理</h2>
+        <ul class="summary-list" id="summary-content">
+            <!-- JavaScript 填入重點 -->
+        </ul>
+    </div>
+
+    <div class="section" id="memory-section">
+        <h2>🧠 基礎記憶題 (10題)</h2>
+        <p>測試你對專有名詞與基本定義的熟悉度！</p>
+        <div id="memory-container"></div>
+        <button class="btn" onclick="checkAnswers('memory')">提交答案</button>
+        <button class="btn btn-retry" onclick="retrySection('memory')">重新練習</button>
+        <div id="memory-score" class="score-display"></div>
+    </div>
+
+    <div class="section" id="application-section">
+        <h2>🛠️ 觀念應用題 (10題)</h2>
+        <p>結合概念推理，看看你是否能靈活運用！</p>
+        <div id="application-container"></div>
+        <button class="btn" onclick="checkAnswers('application')">提交答案</button>
+        <button class="btn btn-retry" onclick="retrySection('application')">重新練習</button>
+        <div id="application-score" class="score-display"></div>
+    </div>
+
+    <div class="section" id="literacy-section">
+        <h2>🌍 生活素養題 (3題)</h2>
+        <p>結合生活情境與科學探究，考驗你的閱讀與圖表邏輯！</p>
+        <div id="literacy-container"></div>
+        <button class="btn" onclick="checkAnswers('literacy')">提交答案</button>
+        <button class="btn btn-retry" onclick="retrySection('literacy')">重新練習</button>
+        <div id="literacy-score" class="score-display"></div>
+    </div>
+
+    <script>
+        // ==========================================
+        // === GEM 生成資料區 ===
+        // ==========================================
+        
+        const unitData = {
+            title: "生物單元 1-1：細胞的分裂",
+            summary: [
+                "<b>染色體與DNA：</b>遺傳物質平時呈細絲狀，細胞分裂前會濃縮纏繞成短棒狀的「染色體」。染色體是由 DNA 和蛋白質組成，DNA 攜帶遺傳訊息。",
+                "<b>同源染色體：</b>體細胞中大小、形狀相似的成對染色體，其中一條來自父親，另一條來自母親。",
+                "<b>細胞分裂：</b>目的為生長、修補或無性生殖。染色體複製 1 次，細胞分裂 1 次，產生 2 個子細胞。子細胞染色體數目與母細胞「完全相同」（2n）。",
+                "<b>減數分裂：</b>目的為產生生殖細胞（配子，如精子、卵）。染色體複製 1 次，細胞連續分裂 2 次，產生 4 個子細胞。子細胞染色體數目為母細胞的一半，呈單套不成對（n）。",
+                "<b>染色體分離特徵：</b>細胞分裂發生「複製的染色體分離」；減數分裂第一次為「同源染色體分離」，第二次才是「複製的染色體分離」。"
+            ],
+            memory: [
+                {
+                    question: "關於染色體的組成，下列何者正確？",
+                    options: [
+                        { text: "由 DNA 和蛋白質組成", isCorrect: true },
+                        { text: "僅由 DNA 組成", isCorrect: false },
+                        { text: "僅由蛋白質組成", isCorrect: false },
+                        { text: "由醣類和脂質組成", isCorrect: false }
+                    ],
+                    explanation: "染色體主要是由遺傳物質 DNA（去氧核糖核酸）和蛋白質纏繞濃縮而成的。"
+                },
+                {
+                    question: "人類正常體細胞中，含有多少條染色體？",
+                    options: [
+                        { text: "46 條（23對）", isCorrect: true },
+                        { text: "23 條（不成對）", isCorrect: false },
+                        { text: "48 條（24對）", isCorrect: false },
+                        { text: "24 條（不成對）", isCorrect: false }
+                    ],
+                    explanation: "人類體細胞內有 46 條染色體，兩兩成對，共 23 對同源染色體。"
+                },
+                {
+                    question: "下列哪一種分裂方式的主要目的是為了產生「生殖細胞」？",
+                    options: [
+                        { text: "減數分裂", isCorrect: true },
+                        { text: "細胞分裂", isCorrect: false },
+                        { text: "斷裂生殖", isCorrect: false },
+                        { text: "出芽生殖", isCorrect: false }
+                    ],
+                    explanation: "減數分裂是一種用來形成配子（生殖細胞）的分裂方式，使染色體數目減半。"
+                },
+                {
+                    question: "關於「同源染色體」的敘述，下列何者「錯誤」？",
+                    options: [
+                        { text: "兩條染色體皆來自同一個親代", isCorrect: true },
+                        { text: "通常大小、形狀相似", isCorrect: false },
+                        { text: "體細胞內通常兩兩成對", isCorrect: false },
+                        { text: "一條來自父親，一條來自母親", isCorrect: false }
+                    ],
+                    explanation: "同源染色體其中一條來自父親，另一條來自母親，並非來自同一個親代。"
+                },
+                {
+                    question: "洋蔥的根尖細胞進行「細胞分裂」後，產生的子細胞含有幾條染色體？（已知洋蔥體細胞含 16 條染色體）",
+                    options: [
+                        { text: "16 條", isCorrect: true },
+                        { text: "8 條", isCorrect: false },
+                        { text: "32 條", isCorrect: false },
+                        { text: "4 條", isCorrect: false }
+                    ],
+                    explanation: "細胞分裂產生的子細胞，其染色體數目與母細胞完全相同，因此仍為 16 條。"
+                },
+                {
+                    question: "「減數分裂」的過程中，染色體總共會進行幾次複製？",
+                    options: [
+                        { text: "1 次", isCorrect: true },
+                        { text: "0 次", isCorrect: false },
+                        { text: "2 次", isCorrect: false },
+                        { text: "4 次", isCorrect: false }
+                    ],
+                    explanation: "不論是細胞分裂還是減數分裂，分裂前染色體都只會複製 1 次。"
+                },
+                {
+                    question: "「減數分裂」的過程中，細胞總共會連續分裂幾次？",
+                    options: [
+                        { text: "2 次", isCorrect: true },
+                        { text: "1 次", isCorrect: false },
+                        { text: "3 次", isCorrect: false },
+                        { text: "4 次", isCorrect: false }
+                    ],
+                    explanation: "減數分裂會經歷第一次分裂與第二次分裂，連續分裂 2 次。"
+                },
+                {
+                    question: "一個母細胞經過完整的「減數分裂」後，會產生多少個子細胞？",
+                    options: [
+                        { text: "4 個", isCorrect: true },
+                        { text: "2 個", isCorrect: false },
+                        { text: "6 個", isCorrect: false },
+                        { text: "8 個", isCorrect: false }
+                    ],
+                    explanation: "減數分裂連續分裂兩次（1變2，2變4），最後形成 4 個子細胞。"
+                },
+                {
+                    question: "下列哪一種細胞屬於「生殖細胞」？",
+                    options: [
+                        { text: "精子", isCorrect: true },
+                        { text: "口腔皮膜細胞", isCorrect: false },
+                        { text: "肌肉細胞", isCorrect: false },
+                        { text: "神經細胞", isCorrect: false }
+                    ],
+                    explanation: "精子與卵子屬於生殖細胞（配子），其餘皆為構成個體的體細胞。"
+                },
+                {
+                    question: "細胞核中攜帶遺傳訊息，決定生物性狀的主要物質是什麼？",
+                    options: [
+                        { text: "DNA", isCorrect: true },
+                        { text: "蛋白質", isCorrect: false },
+                        { text: "醣類", isCorrect: false },
+                        { text: "脂質", isCorrect: false }
+                    ],
+                    explanation: "DNA（去氧核糖核酸）是攜帶遺傳訊息的物質，位於染色體上。"
+                }
+            ],
+            application: [
+                {
+                    question: "狗的體細胞含有 78 條染色體。當母狗產生未受精的卵細胞時，該卵細胞內含有幾條染色體？",
+                    options: [
+                        { text: "39 條", isCorrect: true },
+                        { text: "78 條", isCorrect: false },
+                        { text: "156 條", isCorrect: false },
+                        { text: "19.5 條", isCorrect: false }
+                    ],
+                    explanation: "產生卵細胞須經過減數分裂，染色體數目會減半，故 78 ÷ 2 = 39 條。"
+                },
+                {
+                    question: "一個果蠅的體細胞含有 8 條染色體，若該細胞進行一次完整的「細胞分裂」，過程中染色體複製 a 次，分裂 b 次，產生 c 個子細胞，每個子細胞含 d 條染色體。請問 a+b+c+d = ？",
+                    options: [
+                        { text: "12", isCorrect: true },
+                        { text: "10", isCorrect: false },
+                        { text: "14", isCorrect: false },
+                        { text: "16", isCorrect: false }
+                    ],
+                    explanation: "細胞分裂：複製 1 次(a=1)，分裂 1 次(b=1)，產生 2 個子細胞(c=2)，子細胞染色體維持原數目 8 條(d=8)。總和 1+1+2+8 = 12。"
+                },
+                {
+                    question: "細胞分裂與減數分裂過程中，皆有「複製的染色體互相分離」的階段。請問這個現象在減數分裂發生於何時？",
+                    options: [
+                        { text: "第二次分裂", isCorrect: true },
+                        { text: "第一次分裂", isCorrect: false },
+                        { text: "分裂前", isCorrect: false },
+                        { text: "永遠不會發生", isCorrect: false }
+                    ],
+                    explanation: "減數分裂第一次分裂是「同源染色體分離」，第二次分裂才是「複製的染色體分離」。"
+                },
+                {
+                    question: "阿明觀察某生物細胞的分裂過程，發現有「同源染色體互相分離，分別進入不同子細胞」的現象。請問這個細胞正在進行下列哪一種作用？",
+                    options: [
+                        { text: "產生精細胞", isCorrect: true },
+                        { text: "皮膚傷口修復", isCorrect: false },
+                        { text: "根尖細胞生長", isCorrect: false },
+                        { text: "酵母菌出芽生殖", isCorrect: false }
+                    ],
+                    explanation: "同源染色體分離是「減數分裂」的專有特徵。產生精細胞屬於減數分裂，其他皆為細胞分裂。"
+                },
+                {
+                    question: "下列何種生理作用「不需要」進行細胞分裂？",
+                    options: [
+                        { text: "母雞產生未受精的雞蛋", isCorrect: true },
+                        { text: "蝌蚪長成青蛙", isCorrect: false },
+                        { text: "人類骨髓製造紅血球", isCorrect: false },
+                        { text: "海星斷裂生殖長出新個體", isCorrect: false }
+                    ],
+                    explanation: "未受精的雞蛋（卵細胞）是母雞透過「減數分裂」產生的；個體生長、製造體細胞與無性生殖則需細胞分裂。"
+                },
+                {
+                    question: "果蠅體細胞含有 4 對染色體。下列關於果蠅精子的敘述，何者正確？",
+                    options: [
+                        { text: "含有 4 條不成對的染色體", isCorrect: true },
+                        { text: "含有 4 對成對的染色體", isCorrect: false },
+                        { text: "含有 8 條不成對的染色體", isCorrect: false },
+                        { text: "細胞內不含染色體", isCorrect: false }
+                    ],
+                    explanation: "精子為生殖細胞，其染色體減半並呈單套（不成對），因此 4對(8條) 減半後為 4條不成對的染色體。"
+                },
+                {
+                    question: "若要利用顯微鏡觀察洋蔥根尖細胞的「染色體」，下列何種狀態下的細胞最容易觀察到？",
+                    options: [
+                        { text: "正在進行細胞分裂的細胞", isCorrect: true },
+                        { text: "尚未開始分裂的細胞", isCorrect: false },
+                        { text: "剛完成分裂的子細胞", isCorrect: false },
+                        { text: "死亡的細胞", isCorrect: false }
+                    ],
+                    explanation: "細胞平時遺傳物質呈細絲狀，不易觀察；只有在細胞分裂前，才會濃縮纏繞成短棒狀的「染色體」，此時最易觀察。"
+                },
+                {
+                    question: "若以 2n 代表雙套染色體，n 代表單套染色體。人體內下列哪一種細胞的染色體套數與其他三者「不同」？",
+                    options: [
+                        { text: "卵細胞", isCorrect: true },
+                        { text: "口腔皮膜細胞", isCorrect: false },
+                        { text: "肌肉細胞", isCorrect: false },
+                        { text: "神經細胞", isCorrect: false }
+                    ],
+                    explanation: "卵細胞為生殖細胞（單套 n），皮膜、肌肉與神經細胞均為體細胞（雙套 2n）。"
+                },
+                {
+                    question: "下列有關人類「有性生殖」特徵的敘述，何者正確？",
+                    options: [
+                        { text: "精卵結合後，受精卵的染色體會恢復為雙套", isCorrect: true },
+                        { text: "整個繁衍後代的過程只包含減數分裂", isCorrect: false },
+                        { text: "子代與親代的特徵完全相同", isCorrect: false },
+                        { text: "子代的染色體套數會比親代多一倍", isCorrect: false }
+                    ],
+                    explanation: "單套精子(n)與單套卵子(n)結合後，受精卵(2n)染色體恢復雙套；子代特徵因基因重組會與親代不同；個體發育過程還需要進行多次細胞分裂。"
+                },
+                {
+                    question: "某植物葉肉細胞的染色體為 14 條。當該植物進行營養器官繁殖（利用葉片進行無性生殖）長出新芽時，新植株的葉肉細胞內含幾條染色體？",
+                    options: [
+                        { text: "14 條", isCorrect: true },
+                        { text: "7 條", isCorrect: false },
+                        { text: "21 條", isCorrect: false },
+                        { text: "28 條", isCorrect: false }
+                    ],
+                    explanation: "營養器官繁殖屬於無性生殖，透過「細胞分裂」產生新個體，染色體數目不變，仍為 14 條。"
+                }
+            ],
+            literacy: [
+                {
+                    question: "【閱讀素養題】新聞報導指出：「某農業生技公司成功利用『組織培養』技術，將一段優良抗病蟲害的蘭花葉片放入培養基，大量繁殖出品質一致的優良蘭花植株。」請問該公司在培育這些蘭花時，主要利用細胞的何種分裂方式？培育出的子代特徵之間差異為何？",
+                    options: [
+                        { text: "細胞分裂；特徵幾乎完全相同", isCorrect: true },
+                        { text: "減數分裂；特徵差異極大", isCorrect: false },
+                        { text: "減數分裂；特徵幾乎完全相同", isCorrect: false },
+                        { text: "細胞分裂；特徵差異極大", isCorrect: false }
+                    ],
+                    explanation: "組織培養是人為操作的無性生殖方式，完全依賴「細胞分裂」，不經過受精作用，因此子代遺傳物質與親代相同，特徵一致。"
+                },
+                {
+                    question: "【圖表判讀題】小華記錄了某動物細胞內染色體數目隨時間的變化：發現染色體數量先從 $2n$ 變為 $4n$ (複製)，接著分裂一次變為 $2n$，隨後又立刻分裂一次變為 $n$。根據變化歷程，這個細胞正在進行什麼生理作用？",
+                    options: [
+                        { text: "睪丸內產生精子", isCorrect: true },
+                        { text: "皮膚細胞修補傷口", isCorrect: false },
+                        { text: "骨髓製造紅血球", isCorrect: false },
+                        { text: "肝臟細胞更新", isCorrect: false }
+                    ],
+                    explanation: "連續兩次分裂，且最終染色體套數減半（從2n變n），這是減數分裂的特徵。四個選項中，只有「產生精子」屬於減數分裂。"
+                },
+                {
+                    question: "【科學探究題】「唐氏症」是一種遺傳疾病，患者的體細胞內含有 47 條染色體（第21對染色體有3條，比一般人多出1條）。請問造成這種異常現象的最可能原因，是在產生配子（精子或卵）的哪一個步驟發生了錯誤？",
+                    options: [
+                        { text: "減數分裂時，染色體未能正常分離", isCorrect: true },
+                        { text: "細胞分裂時，複製的染色體未能正常分離", isCorrect: false },
+                        { text: "受精作用時，精卵未能成功結合", isCorrect: false },
+                        { text: "胚胎發育時，發生嚴重的基因突變", isCorrect: false }
+                    ],
+                    explanation: "當減數分裂第一或第二次分裂時，染色體若未能平均分配（不分離），就會產生含有異常數目染色體的生殖細胞，受精後便會發育成唐氏症個體。"
+                }
+            ]
+        };
+
+        // ==========================================
+        // === 核心運作邏輯 (不需修改) ===
+        // ==========================================
+
+        function shuffleArray(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        function initPage() {
+            document.getElementById('unit-title').innerText = unitData.title;
+            
+            const summaryList = document.getElementById('summary-content');
+            if(unitData.summary.length > 0) {
+                unitData.summary.forEach(item => {
+                    let li = document.createElement('li');
+                    li.innerHTML = item;
+                    summaryList.appendChild(li);
+                });
+            } else {
+                document.getElementById('summary-section').style.display = 'none';
+            }
+
+            renderSection('memory');
+            renderSection('application');
+            renderSection('literacy');
+        }
+
+        function renderSection(type) {
+            const container = document.getElementById(`${type}-container`);
+            container.innerHTML = ''; 
+            const questions = unitData[type];
+            
+            if(!questions || questions.length === 0) {
+                document.getElementById(`${type}-section`).style.display = 'none';
+                return;
+            }
+
+            questions.forEach((q, index) => {
+                let shuffledOptions = shuffleArray(JSON.parse(JSON.stringify(q.options)));
+                
+                let qCard = document.createElement('div');
+                qCard.className = 'question-card';
+                qCard.id = `${type}-q${index}`;
+
+                let qText = document.createElement('div');
+                qText.className = 'question-text';
+                qText.innerText = `${index + 1}. ${q.question}`;
+                qCard.appendChild(qText);
+
+                let optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+
+                shuffledOptions.forEach((opt, optIndex) => {
+                    let label = document.createElement('label');
+                    label.className = 'option-label';
+                    
+                    let input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = `${type}-answer-${index}`;
+                    input.value = opt.isCorrect; 
+
+                    label.appendChild(input);
+                    label.appendChild(document.createTextNode(opt.text));
+                    optionsDiv.appendChild(label);
+                });
+
+                qCard.appendChild(optionsDiv);
+
+                let feedbackDiv = document.createElement('div');
+                feedbackDiv.className = 'feedback';
+                feedbackDiv.id = `${type}-feedback-${index}`;
+                feedbackDiv.innerHTML = `【解析】${q.explanation}`;
+                qCard.appendChild(feedbackDiv);
+
+                container.appendChild(qCard);
+            });
+            
+            document.getElementById(`${type}-score`).innerText = '';
+        }
+
+        function checkAnswers(type) {
+            const questions = unitData[type];
+            let correctCount = 0;
+
+            questions.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="${type}-answer-${index}"]:checked`);
+                const feedbackDiv = document.getElementById(`${type}-feedback-${index}`);
+                
+                if (selected) {
+                    const allOptions = document.querySelectorAll(`input[name="${type}-answer-${index}"]`);
+                    allOptions.forEach(opt => opt.disabled = true);
+
+                    if (selected.value === "true") {
+                        feedbackDiv.className = 'feedback correct';
+                        feedbackDiv.innerHTML = '答對了！ ' + `【解析】${q.explanation}`;
+                        correctCount++;
+                    } else {
+                        feedbackDiv.className = 'feedback incorrect';
+                        feedbackDiv.innerHTML = '答錯了。 ' + `【解析】${q.explanation}`;
+                    }
+                } else {
+                    feedbackDiv.className = 'feedback incorrect';
+                    feedbackDiv.innerHTML = '請選擇一個答案！ ' + `【解析】${q.explanation}`;
+                }
+            });
+
+            const scoreDiv = document.getElementById(`${type}-score`);
+            const total = questions.length;
+            const score = Math.round((correctCount / total) * 100);
+            scoreDiv.innerText = `本區塊得分：${score} 分 (${correctCount}/${total})`;
+        }
+
+        function retrySection(type) {
+            renderSection(type);
+        }
+
+        window.onload = initPage;
+    </script>
+</body>
+</html>
